@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clasificador de celulares | Ciencia de Datos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▥</span><span>Mobile Classifier</span></div>
+    <span class="course">Ciencia de Datos · ITS</span>
+  </header>
+  <main class="main">
+    <section class="intro">
+      <p class="eyebrow">CLASIFICACIÓN DE PRECIOS</p>
+      <h1>¿A qué gama pertenece<br class="desktop-break"> tu celular?</h1>
+      <p>Introduce sus especificaciones técnicas y consulta la categoría estimada por el modelo de aprendizaje automático.</p>
+    </section>
+    {% if not modelo_disponible %}
+    <div class="notice" role="status"><strong>Modelo pendiente.</strong> Coloca el archivo <code>modelo_celulares.pkl</code> junto a <code>app.py</code> para habilitar las predicciones.</div>
+    {% endif %}
+    <div class="workspace">
+      <section class="card">
+        <div class="section-header"><h2>Características del celular</h2><p>Completa los seis campos.</p></div>
+        <form method="post">
+          <div class="fields">
+            {% set campos = [
+            ('battery_power','Capacidad de batería','mAh',1500,1),
+            ('ram','Memoria RAM','MB',3500,1),
+            ('int_memory','Almacenamiento interno','GB',32,1),
+            ('px_height','Altura de resolución','px',1080,0),
+            ('px_width','Anchura de resolución','px',1920,1),
+            ('mobile_wt','Peso del celular','g',150,1)] %}
+            {% for id, nombre, unidad, ejemplo, minimo in campos %}
+            <div class="field">
+              <label for="{{ id }}">{{ nombre }}</label>
+              <div class="input-wrap"><input id="{{ id }}" name="{{ id }}" type="number" step="1" min="{{ minimo }}" max="1000000" placeholder="Ej. {{ ejemplo }}" value="{{ datos[id] }}" required><span>{{ unidad }}</span></div>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="actions">
+            <button type="submit">Realizar predicción <span aria-hidden="true">→</span></button>
+            <a class="reset" href="/">Limpiar</a>
+          </div>
+          {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        </form>
+      </section>
+      <aside class="card result-card" aria-live="polite">
+        <div class="section-header"><h2>Resultado</h2><p>Clasificación estimada del modelo</p></div>
+        {% if resultado %}
+        <div class="result result-{{ categoria }}">
+          <div class="result-icon" aria-hidden="true">✓</div>
+          <p class="result-label">CATEGORÍA {{ categoria }}</p>
+          <h3>{{ resultado }}</h3>
+        </div>
+        {% else %}
+        <div class="result empty"><div class="result-icon" aria-hidden="true">↗</div><h3>Sin predicción todavía</h3><p>Completa el formulario para obtener un resultado.</p></div>
+        {% endif %}
+        <div class="scale">
+          {% for i, nombre in [(0,'Gama baja'),(1,'Gama media'),(2,'Gama alta'),(3,'Gama muy alta')] %}
+          <div class="scale-item {% if categoria == i %}selected{% endif %}"><span class="dot dot-{{ i }}"></span><span>{{ nombre }}</span><span class="number">{{ i }}</span></div>
+          {% endfor %}
+        </div>
+        <p class="disclaimer">El modelo predice un rango de precio relativo, no el precio exacto de venta.</p>
+      </aside>
+    </div>
+    <footer>Kevin Antonio Mancillas Fernández · Instituto Tecnológico de Saltillo</footer>
+  </main>
+</body>
+</html>

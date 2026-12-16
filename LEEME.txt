@@ -1,0 +1,28 @@
+PREDICTOR DE CELULARES - CIENCIA DE DATOS
+Kevin Antonio Mancillas Fernandez - Instituto Tecnologico de Saltillo
+
+1. En tu Jupyter Notebook, despues de entrenar el Pipeline completo, ejecuta:
+   import joblib
+   joblib.dump(model, "modelo_celulares.pkl")
+
+2. Copia ese archivo .pkl a esta carpeta, junto a app.py.
+   El archivo debe ser TU modelo entrenado; no se incluye un modelo inventado.
+
+3. Abre INICIAR.bat. Tambien puedes abrir una terminal en esta carpeta:
+   python -m pip install -r requirements.txt
+   python app.py
+
+4. Abre http://127.0.0.1:5000 en tu navegador. No abras index.html directamente.
+
+5. Escribe las seis caracteristicas y presiona Enter o Realizar prediccion.
+
+Para cerrar el servidor, presiona Ctrl+C en la terminal.
+
+Si el archivo .pkl no se puede cargar, usa el mismo entorno de Python
+y las mismas versiones de scikit-learn, pandas y joblib que en Jupyter.
+Puedes consultar tu version en el Notebook con:
+   import sklearn
+   print(sklearn.__version__)
+
+CATEGORIAS: 0 baja, 1 media, 2 alta, 3 muy alta.
+El modelo predice una categoria relativa de precio, no un precio exacto.
